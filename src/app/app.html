@@ -1,0 +1,83 @@
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+  <div class="logo">🩺 Medtech</div>
+
+  <ul class="nav-links">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Health Tools</a></li>
+    <li><a href="#">Symptom Checker</a></li>
+    <li><a href="#">Medicine Guide</a></li>
+    <li><a href="#">Emergency Help</a></li>
+  </ul>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<div class="hero">
+
+  <!-- LEFT SIDE -->
+
+  <div class="hero-left">
+
+    <p class="tag">AI Health Assistant</p>
+
+    <h1>
+      Your Personal <br>
+      <span>Medical Chatbot</span>
+    </h1>
+
+    <p class="hero-desc">
+      Ask questions about symptoms, medicines, and wellness.
+      Get instant AI powered health guidance anytime.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn-primary">Start Consultation</button>
+      <button class="btn-secondary">Learn More</button>
+    </div>
+
+  </div>
+
+
+  <!-- RIGHT IMAGE -->
+
+  <div class="hero-right">
+    <img src="assets/doctor.png" alt="AI Assistant">
+  </div>
+
+</div>
+
+
+<!-- CHATBOT -->
+
+<div id="chatbot">
+
+  <div id="chat-header">MedTech AI</div>
+
+  <div id="chat-body">
+
+    <div id="chatbox">
+      <div *ngFor="let msg of messages" [ngClass]="msg.type">
+        {{ msg.text }}
+      </div>
+    </div>
+
+  </div>
+
+  <div class="input-area">
+
+    <input
+      [(ngModel)]="userInput"
+      (keyup.enter)="sendMessage()"
+      placeholder="Ask your health question..."
+    />
+
+    <button (click)="sendMessage()">Send</button>
+
+  </div>
+
+</div>
